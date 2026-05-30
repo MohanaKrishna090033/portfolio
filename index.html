@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S Mohana Krishna | Portfolio</title>
+    <style>
+        /* CSS Reset & Variables */
+        :root {
+            --bg-color: #1a1a1a;
+            --text-main: #e0e0e0;
+            --text-muted: #666666;
+            --border-color: #333333;
+            --font-mono: 'Courier New', Courier, monospace;
+            --font-sans: 'Inter', Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            display: flex;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Line Numbers Sidebar (IDE Aesthetic) */
+        .line-numbers {
+            width: 60px;
+            padding-top: 20px;
+            border-right: 1px dashed var(--border-color);
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            text-align: right;
+            padding-right: 10px;
+            user-select: none;
+            flex-shrink: 0;
+        }
+
+        .line-numbers span {
+            display: block;
+            line-height: 1.6;
+        }
+
+        /* Main Content Container */
+        .editor-content {
+            flex-grow: 1;
+            padding: 30px 50px;
+            max-width: 1300px;
+        }
+
+        /* ASCII-style Dividers */
+        .divider {
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+            font-size: 12px;
+            white-space: nowrap;
+            overflow: hidden;
+            margin: 30px 0;
+            opacity: 0.4;
+        }
+
+        /* Top Header */
+        .top-header {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.3;
+            margin-bottom: 30px;
+            word-spacing: 6px;
+        }
+
+        .role-text {
+            color: #ffffff;
+            display: inline-block;
+        }
+
+        /* Massive Name Typography */
+        .massive-text {
+            font-size: clamp(3.5rem, 11vw, 9rem);
+            font-weight: 800;
+            line-height: 0.95;
+            letter-spacing: -0.03em;
+            color: #d1d1d1;
+            margin: 65px 0;
+            text-transform: uppercase;
+        }
+
+        /* Grid Layout for Resume Sections */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .grid-box {
+            border: 1px dashed var(--border-color);
+            padding: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            background-color: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Interactive Hover Effect */
+        .grid-box:hover {
+            border-color: #777777;
+            background-color: rgba(255, 255, 255, 0.02);
+            transform: translateY(-2px);
+        }
+
+        .grid-box h3 {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .grid-box p, .grid-box li {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 12px;
+            color: #b3b3b3;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        ul li {
+            margin-bottom: 8px;
+            text-indent: -15px;
+            padding-left: 15px;
+        }
+
+        ul li::before {
+            content: "> ";
+            color: var(--text-muted);
+            font-family: var(--font-mono);
+        }
+
+        /* Code Block Styling for Skills */
+        .code-block {
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: #a8a8a8;
+            background: #111111;
+            padding: 20px;
+            border-left: 3px solid #555555;
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .keyword { color: #c678dd; }
+        .string { color: #98c379; }
+        .variable { color: #e5c07b; }
+
+        /* Links & Terminal Button Styling */
+        a {
+            color: #ffffff;
+            text-decoration: none;
+            border-bottom: 1px dashed #ffffff;
+            transition: opacity 0.2s;
+        }
+
+        a:hover {
+            opacity: 0.7;
+        }
+
+        .resume-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 14px;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: #28a745; /* Terminal green */
+            border: 1px solid #28a745;
+            border-bottom: 1px solid #28a745; /* Overriding standard link border */
+            border-radius: 3px;
+            transition: all 0.2s ease;
+            background: transparent;
+        }
+
+        .resume-btn:hover {
+            background: rgba(40, 167, 69, 0.1);
+            color: #2ed553;
+            opacity: 1;
+            box-shadow: 0 0 10px rgba(40, 167, 69, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .line-numbers { display: none; }
+            .editor-content { padding: 20px; }
+            .top-header { font-size: 1.8rem; }
+            .massive-text { margin: 40px 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="line-numbers" id="lineNumbers"></div>
+
+    <div class="editor-content">
+        
+        <div class="top-header">
+            <span class="role-text" id="role1">Software engineer</span><br>
+            <span class="role-text" id="role2">& creative coder</span>
+        </div>
+
+        <div class="divider" id="divider1"></div>
+
+        <div class="massive-text">
+            Mohana<br>Krishna
+        </div>
+
+        <div class="divider" id="divider2"></div>
+
+        <div class="bento-grid">
+            <div class="grid-box">
+                <h3>// init_contact.js</h3>
+                <p>Location: Hyderabad, Telangana [cite: 2]</p>
+                <p>Email: <a href="mailto:23r11a0534@gcet.edu.in">23r11a0534@gcet.edu.in</a> [cite: 2]</p>
+                <p>Phone: +91 9391279121 [cite: 2]</p>
+                <p>GitHub: <a href="https://github.com/MohanaKrishna090033" target="_blank">MohanaKrishna090033</a> [cite: 4]</p>
+                <a href="Mohana_resume.docx (1).pdf" class="resume-btn" download="S_Mohana_Krishna_Resume.pdf">
+                    ./download_resume.sh
+                </a>
+            </div>
+
+            <div class="grid-box">
+                <h3>// system_architecture (Education)</h3>
+                <p><strong>B.Tech, Computer Science & Eng.</strong> [cite: 6]</p>
+                <p>Geethanjali College of Eng. and Tech.</p>
+                <p>Timeline: 2023 - 2027 | CGPA: 7.1 [cite: 6, 7]</p>
+                <br>
+                <p><strong>Intermediate CBSE (11th & 12th)</strong> [cite: 8]</p>
+                <p>Excellencia Junior College | 85.8% [cite: 8]</p>
+            </div>
+        </div>
+
+        <div class="bento-grid">
+            <div class="grid-box" style="grid-column: 1 / -1;">
+                <h3>// dependencies.json (Skills)</h3>
+                <div class="code-block">
+                    <span class="keyword">const</span> <span class="variable">developerSkills</span> = {<br>
+                    &nbsp;&nbsp;languages: [<span class="string">'Java'</span>, <span class="string">'C'</span>, <span class="string">'Python'</span>, <span class="string">'HTML'</span>, <span class="string">'CSS'</span>, <span class="string">'JavaScript'</span>], [cite: 10]<br>
+                    &nbsp;&nbsp;frameworks: [<span class="string">'OpenCV'</span>, <span class="string">'TensorFlow/Keras'</span>, <span class="string">'NumPy'</span>, <span class="string">'Pandas'</span>], [cite: 11]<br>
+                    &nbsp;&nbsp;tools: [<span class="string">'Git/GitHub'</span>, <span class="string">'Vercel'</span>, <span class="string">'Figma'</span>], [cite: 12]<br>
+                    &nbsp;&nbsp;fundamentals: [<span class="string">'DSA'</span>, <span class="string">'OOP'</span>, <span class="string">'DBMS'</span>, <span class="string">'OS'</span>] [cite: 13]<br>
+                    };
+                </div>
+            </div>
+        </div>
+
+        <div class="divider" id="divider3"></div>
+
+        <div class="bento-grid">
+            <div class="grid-box">
+                <h3>// execution_logs (Projects)</h3>
+                <p><strong>Human Emotion Detection</strong> [cite: 30]</p>
+                <ul>
+                    <li>Detects human emotions in real-time using a webcam by analyzing facial expressions. [cite: 31]</li>
+                    <li>Built with machine learning models trained on Kaggle datasets. [cite: 32]</li>
+                    <li>Classifies happy, sad, angry, and neutral states. [cite: 33]</li>
+                </ul>
+            </div>
+
+            <div class="grid-box">
+                <h3>// runtime_events (Experience)</h3>
+                <p><strong>HACKFINITI Hackathon (Mar 2026)</strong> [cite: 23]</p>
+                <ul>
+                    <li>Presented "HydroHeat": Mapping urban islands and groundwater depletion using GeoSpatial Data. [cite: 26, 27]</li>
+                </ul>
+                <br>
+                <p><strong>Nexovate Hackathon (May 2025)</strong> [cite: 19]</p>
+                <ul>
+                    <li>Built "Quick Phish": A web extension detecting phishing links via APIs. [cite: 21, 22]</li>
+                </ul>
+            </div>
+            
+            <div class="grid-box">
+                <h3>// authorized_keys (Certifications)</h3>
+                <ul>
+                    <li>Cantilever Internship - AI/ML [cite: 35]</li>
+                    <li>NPTEL Elite - Python Programming [cite: 36]</li>
+                    <li>Oracle Cert - OOP & DBMS [cite: 37]</li>
+                    <li>Cisco Cert - Network Essentials & IoT [cite: 38]</li>
+                </ul>
+            </div>
+        </div>
+        
+        <br><br>
+    </div>
+
+    <script>
+        // 1. Generate IDE Line Numbers dynamically
+        const lineNumbersContainer = document.getElementById('lineNumbers');
+        let linesHTML = '';
+        for (let i = 1; i <= 120; i++) {
+            linesHTML += `<span>${i} //</span>`;
+        }
+        lineNumbersContainer.innerHTML = linesHTML;
+
+        // 2. Generate ASCII Dividers based on screen width
+        function generateDividers() {
+            const width = Math.floor(window.innerWidth / 9);
+            const dashString = '//' + '-'.repeat(width) + '/';
+            
+            document.getElementById('divider1').innerText = dashString;
+            document.getElementById('divider2').innerText = dashString;
+            document.getElementById('divider3').innerText = dashString;
+        }
+
+        window.addEventListener('load', generateDividers);
+        window.addEventListener('resize', generateDividers);
+
+        // 3. Clean typing effect that respects intentional spaces
+        document.addEventListener("DOMContentLoaded", () => {
+            const runTyping = (elementId, targetText, delay) => {
+                setTimeout(() => {
+                    const el = document.getElementById(elementId);
+                    el.innerText = '';
+                    let i = 0;
+                    const typing = setInterval(() => {
+                        if (i < targetText.length) {
+                            el.innerText += targetText.charAt(i);
+                            i++;
+                        } else {
+                            clearInterval(typing);
+                        }
+                    }, 40);
+                }, delay);
+            };
+
+            runTyping('role1', 'Software engineer', 200);
+            runTyping('role2', '& creative coder', 1000);
+        });
+    </script>
+</body>
+</html>
